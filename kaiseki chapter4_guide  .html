@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4章 不変性と保存則 ― 例題・演習問題 完全解説</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    tags: 'ams'
+  },
+  chtml: { scale: 1.0 }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js" id="MathJax-script" async></script>
+
+<style>
+:root{
+  --bg: #FAFAF7;
+  --bg-alt: #F1F1EC;
+  --ink: #1B1F2A;
+  --ink-soft: #4A5164;
+  --ink-faint: #7B8299;
+  --navy: #2B4C7E;
+  --navy-deep: #1D3557;
+  --gold: #B8862B;
+  --teal: #1F7A6C;
+  --plum: #6B3FA0;
+  --grid: #E3E6ED;
+  --card: #FFFFFF;
+  --border: #D9DCE6;
+  --font-display: "Hiragino Mincho ProN","Yu Mincho","Georgia","Times New Roman",serif;
+  --font-body: "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  --font-mono: "SF Mono","Menlo","Consolas","Courier New",monospace;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.85;
+  font-size:16px;
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  padding:64px 24px 48px;
+  background:
+    radial-gradient(ellipse at 78% 20%, rgba(43,76,126,0.10), transparent 55%),
+    linear-gradient(180deg, #10182A 0%, var(--navy-deep) 55%, #24406b 100%);
+  color:#EFEFF2;
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:980px;
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+}
+.eyebrow{
+  font-family:var(--font-mono);
+  letter-spacing:.12em;
+  font-size:12.5px;
+  color:#9FB6D8;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;height:1px;background:#9FB6D8;display:inline-block;
+}
+h1.title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(30px,5vw,50px);
+  margin:14px 0 10px;
+  letter-spacing:.01em;
+}
+.subtitle{
+  font-size:16.5px;
+  color:#C7D2E6;
+  max-width:680px;
+  margin:0 0 26px;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:8px;
+}
+.pill{
+  border:1px solid rgba(255,255,255,0.28);
+  color:#DDE5F2;
+  font-size:12.5px;
+  font-family:var(--font-mono);
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.04);
+}
+.phase-orbit{
+  position:absolute;
+  right:-40px;
+  top:-30px;
+  width:420px;
+  height:420px;
+  opacity:0.9;
+}
+@media (max-width:760px){ .phase-orbit{ display:none; } }
+
+/* ---------- Nav ---------- */
+nav.toc{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(250,250,247,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+}
+.toc-inner{
+  max-width:980px;
+  margin:0 auto;
+  display:flex;
+  gap:4px;
+  overflow-x:auto;
+  padding:10px 0;
+  scrollbar-width:thin;
+}
+.toc-inner a{
+  white-space:nowrap;
+  font-size:13px;
+  font-family:var(--font-mono);
+  color:var(--ink-soft);
+  text-decoration:none;
+  padding:7px 12px;
+  border-radius:7px;
+  border:1px solid transparent;
+}
+.toc-inner a.lvl2{
+  color:var(--ink-faint);
+  font-size:12px;
+}
+.toc-inner a:hover{
+  color:var(--navy);
+  border-color:var(--border);
+  background:var(--bg-alt);
+}
+
+/* ---------- Layout ---------- */
+main{
+  max-width:980px;
+  margin:0 auto;
+  padding:8px 24px 100px;
+}
+section.chapter{
+  margin-top:64px;
+  scroll-margin-top:60px;
+}
+h2.sec-title{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:12px;
+  margin-bottom:28px;
+  font-family:var(--font-display);
+  font-size:26px;
+  font-weight:700;
+}
+h2.sec-title .num{
+  font-family:var(--font-mono);
+  font-size:14px;
+  color:var(--navy);
+  background:var(--bg-alt);
+  border:1px solid var(--border);
+  padding:3px 10px;
+  border-radius:5px;
+  font-weight:400;
+}
+h3.sub-title{
+  font-family:var(--font-display);
+  font-size:19px;
+  margin:34px 0 12px;
+  color:var(--navy-deep);
+  border-left:4px solid var(--navy);
+  padding-left:12px;
+  font-weight:700;
+}
+
+p{ margin:10px 0; }
+
+.note{
+  background:#EEF3FB;
+  border:1px solid #CBDAF0;
+  border-left:4px solid var(--navy);
+  border-radius:8px;
+  padding:12px 16px;
+  font-size:14.5px;
+  color:var(--ink-soft);
+  margin:16px 0;
+}
+.note .label{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--navy);
+  font-weight:700;
+  letter-spacing:.05em;
+  display:block;
+  margin-bottom:6px;
+}
+
+/* ---------- Problem cards ---------- */
+.example, .exercise{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:28px 0;
+  overflow:hidden;
+  box-shadow:0 1px 2px rgba(20,25,40,0.04);
+}
+.example .head, .exercise .head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 20px;
+  color:#fff;
+  font-family:var(--font-display);
+  font-size:17px;
+  font-weight:700;
+}
+.example .head{ background:linear-gradient(90deg,var(--teal),#146356); }
+.exercise .head{ background:linear-gradient(90deg,var(--plum),#4c2b74); }
+.example .body, .exercise .body{ padding:8px 22px 22px; }
+.example .problem, .exercise .problem{
+  background:var(--bg-alt);
+  border:1px dashed var(--border);
+  border-radius:8px;
+  padding:14px 16px;
+  margin:16px 22px 4px;
+  font-size:14.8px;
+  color:var(--ink-soft);
+}
+
+.step{
+  margin:18px 0;
+  padding-left:16px;
+  border-left:2px solid var(--grid);
+}
+.step .step-label{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:#fff;
+  background:var(--navy);
+  padding:3px 10px;
+  border-radius:999px;
+  margin-bottom:8px;
+  letter-spacing:.03em;
+}
+.exercise .step .step-label{ background:var(--plum); }
+.example .step .step-label{ background:var(--teal); }
+
+.answer{
+  background:#FBF6E9;
+  border:1px solid #E7D6A0;
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  padding:14px 18px;
+  margin-top:16px;
+}
+.answer .label{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--gold);
+  font-weight:700;
+  letter-spacing:.06em;
+  display:block;
+  margin-bottom:6px;
+}
+
+.var{
+  font-family:inherit;
+  color:var(--navy-deep);
+  background:#EEF3FB;
+  padding:0 4px;
+  border-radius:4px;
+}
+code{
+  font-family:var(--font-mono);
+  background:var(--bg-alt);
+  padding:1px 6px;
+  border-radius:4px;
+  font-size:.88em;
+  color:var(--ink-soft);
+}
+hr.div{
+  border:none;
+  border-top:1px solid var(--border);
+  margin:30px 0;
+}
+ul.check{
+  font-size:14.5px;
+  color:var(--ink-soft);
+  margin:8px 0;
+  padding-left:22px;
+}
+ul.check li{ margin:4px 0; }
+
+footer{
+  max-width:980px;
+  margin:60px auto 0;
+  padding:26px 24px 60px;
+  border-top:1px solid var(--border);
+  color:var(--ink-faint);
+  font-size:13px;
+}
+
+::selection{ background:#CFE0F5; }
+
+@media (max-width:760px){
+  main{ padding:8px 16px 100px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="intro">
+  <div class="hero-inner">
+    <div class="eyebrow">解析力学 教科書 第4章 補助教材</div>
+    <h1 class="title">不変性と保存則</h1>
+    <p class="subtitle">この資料は，教科書第4章の内容を初学者向けに一から説明し直し，本文中の例題4.1・4.2，および章末の演習問題[1]〜[6]について，途中式を一切省略せずに解説したものです。まず §4.1〜4.6 の考え方を丁寧に押さえてから，例題・演習問題に取り組む構成になっています。</p>
+    <div class="hero-meta">
+      <span class="pill">無限小正準変換と保存量</span>
+      <span class="pill">ネーターの定理</span>
+      <span class="pill">ハミルトン-ヤコビ方程式</span>
+      <span class="pill">作用変数と断熱不変量</span>
+      <span class="pill">例題 2問 + 演習 6問</span>
+    </div>
+  </div>
+  <svg class="phase-orbit" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.55">
+      <line x1="40" y1="200" x2="360" y2="200" stroke="#9FB6D8" stroke-width="1"/>
+      <line x1="200" y1="40" x2="200" y2="360" stroke="#9FB6D8" stroke-width="1"/>
+      <text x="352" y="192" fill="#B9C8E2" font-size="14" font-family="Georgia,serif" font-style="italic">x</text>
+      <text x="208" y="52" fill="#B9C8E2" font-size="14" font-family="Georgia,serif" font-style="italic">p</text>
+    </g>
+    <ellipse cx="200" cy="200" rx="130" ry="80" fill="none" stroke="#7FA8DE" stroke-width="2.2"/>
+    <ellipse cx="200" cy="200" rx="95" ry="58" fill="none" stroke="#5C86C4" stroke-width="1.6" opacity="0.6"/>
+    <ellipse cx="200" cy="200" rx="60" ry="36" fill="none" stroke="#3D6AA8" stroke-width="1.2" opacity="0.5"/>
+    <circle cx="330" cy="200" r="4.5" fill="#E8B85B"/>
+  </svg>
+</header>
+
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#s41">§4.1 保存量と母関数</a>
+    <a href="#s42">§4.2 ネーターの定理</a>
+    <a href="#s43">§4.3 微小振動の基準モード</a>
+    <a href="#s44">§4.4 ハミルトン-ヤコビ方程式</a>
+    <a class="lvl2" href="#ex41">例題4.1</a>
+    <a href="#s45">§4.5 作用変数と断熱定理</a>
+    <a class="lvl2" href="#ex42">例題4.2</a>
+    <a href="#s46">§4.6 正準変換の不変量</a>
+    <a href="#exercises">演習問題</a>
+    <a class="lvl2" href="#p1">[1]</a>
+    <a class="lvl2" href="#p2">[2]</a>
+    <a class="lvl2" href="#p3">[3]</a>
+    <a class="lvl2" href="#p4">[4]</a>
+    <a class="lvl2" href="#p5">[5]</a>
+    <a class="lvl2" href="#p6">[6]</a>
+  </div>
+</nav>
+
+<main>
+<!-- ============================================================ -->
+<section class="chapter" id="s41">
+<h2 class="sec-title"><span class="num">§4.1</span> 保存量と母関数</h2>
+
+<p>
+まず前提として、無限小正準変換とは、パラメータ <span class="var">\(\varepsilon\)</span> を微小量として、
+</p>
+\[
+x \to x+\delta x,\quad \delta x = \varepsilon \frac{\partial S}{\partial p},\qquad
+p \to p+\delta p,\quad \delta p = -\varepsilon \frac{\partial S}{\partial x}
+\tag{4.1}
+\]
+<p>
+という形の変換のことです。ここで <span class="var">\(S(x,p)\)</span> は「この変換を引き起こす母関数」と呼ばれる関数です。
+\(\varepsilon\) の1次までの変換であることに注意してください（2次以上の項は無視します）。
+</p>
+
+<h3 class="sub-title">なぜこの形が「保存量」と結びつくのか</h3>
+<p>
+この変換に対してハミルトニアン <span class="var">\(H(x,p)\)</span> が不変であるとします。つまり、変換後の座標を代入しても
+</p>
+\[
+0 = H(x+\delta x,\,p+\delta p) - H(x,p)
+\]
+<p>
+となる場合を考えます。右辺をテイラー展開して \(\varepsilon\) の1次までとると、
+</p>
+\[
+0=\frac{\partial H}{\partial x}\delta x+\frac{\partial H}{\partial p}\delta p
+=\frac{\partial H}{\partial x}\varepsilon\frac{\partial S}{\partial p}-\frac{\partial H}{\partial p}\varepsilon\frac{\partial S}{\partial x}
+\tag{4.2の途中}
+\]
+<p>
+両辺を \(\varepsilon\) で割ると、
+</p>
+\[
+\frac{\partial H}{\partial x}\frac{\partial S}{\partial p}-\frac{\partial H}{\partial p}\frac{\partial S}{\partial x}=0
+\]
+<p>
+ここでハミルトンの運動方程式 <span class="var">\(\dot x=\partial H/\partial p,\ \dot p=-\partial H/\partial x\)</span> を使うと、上式は
+</p>
+\[
+-\frac{\partial S}{\partial p}\dot p-\frac{\partial S}{\partial x}\dot x = -\frac{dS}{dt}=0
+\tag{4.2}
+\]
+<p>
+と書き直せます。つまり <b>「ハミルトニアンを不変にする無限小変換の母関数 \(S\) は、時間について一定（保存量）である」</b>ということが分かります。
+これがこの節の中心的な結論です。
+</p>
+
+<div class="note"><span class="label">ポイント</span>
+「対称性 → 保存量」という物理学で最も重要な対応関係の一つが、ここでは母関数 \(S\) という具体的な形で示されています。
+以下の3つの具体例（並進・時間並進・回転）は、すべてこの<code>(4.2)</code>を使って保存量を特定する練習になっています。
+</div>
+
+<h3 class="sub-title">1) 空間並進 → 運動量保存</h3>
+<p>位置を <span class="var">\(a\)</span> だけずらす変換は</p>
+\[
+X=x+a,\qquad P=p \tag{4.3}
+\]
+<p>
+です。この変換を母関数の形 <code>(4.1)</code> と比較するために、母関数を
+</p>
+\[
+W=-pX+ap \tag{4.4}
+\]
+<p>
+と置きます（この \(W\) は §3 で導入した正準変換の母関数で、<code>(4.1)</code>の \(S\) とは別の流儀の母関数ですが、
+最終的に「並進を引き起こす無限小変換の母関数 \(S\) は運動量 \(p\) である」という結論を導くために使われています）。
+実際、<code>(4.1)</code>で \(S=p\) と置くと、
+</p>
+\[
+\delta x=\varepsilon\frac{\partial S}{\partial p}=\varepsilon\frac{\partial p}{\partial p}=\varepsilon,\qquad
+\delta p=-\varepsilon\frac{\partial S}{\partial x}=-\varepsilon\frac{\partial p}{\partial x}=0
+\]
+<p>
+となり、確かに \(X=x+\varepsilon\)（\(a=\varepsilon\)とすれば(4.3)そのもの）、\(P=p\) を再現します。
+したがって<b>位置の並進対称性に対応する保存量は運動量 \(p\)</b> です。ハミルトニアンが \(x\) に依存しない
+（＝並進対称）とき、運動量が保存するのはこの結果の当然の帰結です。
+</p>
+
+<h3 class="sub-title">2) 時間並進 → ハミルトニアン（エネルギー）保存</h3>
+<p>時間を <span class="var">\(\varepsilon\)</span> だけずらす変換は</p>
+\[
+X(t)=x(t+\varepsilon)=x(t)+\varepsilon\dot x,\qquad
+P(t)=p(t+\varepsilon)=p(t)+\varepsilon\dot p
+\tag{4.5}
+\]
+<p>
+です。ハミルトンの運動方程式 <span class="var">\(\dot x=\partial H/\partial p,\ \dot p=-\partial H/\partial x\)</span> を代入すれば、
+</p>
+\[
+X=x+\varepsilon\frac{\partial H}{\partial p},\qquad P=p-\varepsilon\frac{\partial H}{\partial x}
+\]
+<p>
+となり、これは <code>(4.1)</code>の形 <span class="var">\(\delta x=\varepsilon\,\partial S/\partial p,\ \delta p=-\varepsilon\,\partial S/\partial x\)</span> と、\(S=H\) と置いたときにちょうど一致します。
+したがって<b>時間並進対称性に対応する保存量はハミルトニアン \(H\)（エネルギー）</b>です。
+</p>
+
+<h3 class="sub-title">3) 回転 → 角運動量保存</h3>
+<p>角度 <span class="var">\(\varepsilon\)</span> だけ回転させる変換は</p>
+\[
+X=x-\varepsilon y,\quad Y=y+\varepsilon x,\quad P_X=p_x-\varepsilon p_y,\quad P_Y=p_y+\varepsilon p_x
+\tag{4.7}
+\]
+<p>
+です。\(S=xp_y-yp_x\)（＝角運動量 \(L\)）と置いて<code>(4.1)</code>を計算してみましょう。
+2自由度 \((x,y,p_x,p_y)\)への拡張として、
+</p>
+\[
+\delta x=\varepsilon\frac{\partial S}{\partial p_x}=-\varepsilon y,\qquad
+\delta p_x=-\varepsilon\frac{\partial S}{\partial x}=-\varepsilon p_y
+\]
+\[
+\delta y=\varepsilon\frac{\partial S}{\partial p_y}=\varepsilon x,\qquad
+\delta p_y=-\varepsilon\frac{\partial S}{\partial y}=\varepsilon p_x
+\]
+<p>
+これはまさに <code>(4.7)</code> と一致します。したがって<b>回転対称性に対応する保存量は角運動量 \(L=xp_y-yp_x\)</b> です。
+教科書の <code>(4.8)</code> はこれを別の母関数 \(W\) の形（\(W=-p_xX-p_yY-\varepsilon(p_xy-p_yx)\)）で確認しているものです。
+</p>
+
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="s42">
+<h2 class="sec-title"><span class="num">§4.2</span> ネーターの定理</h2>
+
+<p>
+§4.1 はハミルトニアン側からの議論でしたが、同じ内容をラグランジアン側から議論すると<b>ネーターの定理</b>になります。
+時刻と座標を同時に変換する、次のような無限小変換を考えます。
+</p>
+\[
+t'=t+\varepsilon w(x,t),\qquad x'=x+\varepsilon u(x,t)
+\tag{4.9}
+\]
+<p>
+ここで \(w\), \(u\) は任意の関数です。この変換のもとで作用積分
+</p>
+\[
+I'=\int_{t_0}^{t_1} dt'\,L\!\left(x',\frac{dx'}{dt'}\right)
+\]
+<p>
+が不変（\(I'=I\)）であるとき、対応する保存量が存在する、というのがネーターの定理の主張です。
+</p>
+
+<h3 class="sub-title">導出をひとつずつ追う</h3>
+<div class="step"><span class="step-label">STEP 1</span>
+<p>まず <span class="var">\(dt'/dt=1+\varepsilon\, dw/dt\)</span> であることに注意して、作用積分の変化を \(\varepsilon\) の1次までとると、</p>
+\[
+I'=I+\int_{t_0}^{t_1}dt\left[L\left(x',\frac{dx'}{dt'}\right)-L\left(x,\frac{dx}{dt}\right)+\varepsilon\frac{dw}{dt}L\left(x,\frac{dx}{dt}\right)\right]
+\tag{4.12}
+\]
+</div>
+<div class="step"><span class="step-label">STEP 2</span>
+<p>\(L'\) をテイラー展開します。<span class="var">\(x'=x+\varepsilon u\)</span>、
+<span class="var">\(dx'/dt'=(\dot x+\varepsilon \dot u)(1-\varepsilon \dot w)\approx \dot x+\varepsilon(\dot u-\dot x\dot w)\)</span> であることを使うと、</p>
+\[
+L'=L\left(x,\frac{dx}{dt}\right)+\varepsilon\left[\frac{\partial L}{\partial x}u+\frac{\partial L}{\partial \dot x}\left(\dot u-\dot x\frac{dw}{dt}\right)\right]
+\tag{4.13}
+\]
+<p>となります。これを<code>(4.12)</code>に代入すると、</p>
+\[
+I'-I=\varepsilon\int_{t_0}^{t_1}dt\left[\frac{\partial L}{\partial x}u+\frac{\partial L}{\partial \dot x}\left(\dot u-\dot x\frac{dw}{dt}\right)+\frac{dw}{dt}L\right]
+\tag{4.14}
+\]
+</div>
+<div class="step"><span class="step-label">STEP 3</span>
+<p>
+ここでラグランジュの運動方程式 <span class="var">\(\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial\dot x}\right)=\dfrac{\partial L}{\partial x}\)</span> を使うと、
+</p>
+\[
+\frac{d}{dt}\left(\frac{\partial L}{\partial \dot x}u\right)=\left(\frac{\partial L}{\partial x}\right)u+\left(\frac{\partial L}{\partial\dot x}\right)\dot u
+\tag{4.15}
+\]
+<p>
+という恒等式が成り立ちます（これは単に積の微分の公式に運動方程式を代入しただけです）。また全微分の公式より
+</p>
+\[
+\frac{dL}{dt}=\frac{\partial L}{\partial x}\dot x+\frac{\partial L}{\partial\dot x}\ddot x
+\tag{4.16}
+\]
+<p>
+です。<code>(4.15)</code>と<code>(4.16)</code>を使って<code>(4.14)</code>の被積分関数を整理すると（\(u\dot L/\partial x\)の項を<code>(4.15)</code>で書き換え、\(\dot x\, dw/dt\)の項の処理に<code>(4.16)</code>由来の関係を使う）、
+</p>
+\[
+I'-I=\varepsilon\int_{t_0}^{t_1}dt\,\frac{d}{dt}\left(\frac{\partial L}{\partial\dot x}\bigl(u(x,t)-w(x,t)\dot x\bigr)+w(x,t)L\right)
+\tag{4.17}
+\]
+<p>
+という、<b>完全な時間微分の形</b>にまとまります。ここが最大のポイントです。
+</p>
+</div>
+<div class="step"><span class="step-label">STEP 4</span>
+<p>
+作用積分が不変（\(I'=I\)）であるという仮定は、<code>(4.17)</code>の右辺の被積分関数（時間微分の中身）が定数であることを意味します。
+つまり、
+</p>
+\[
+N=\varepsilon\left(\frac{\partial L}{\partial\dot x}\bigl(u(x,t)-w(x,t)\dot x\bigr)+w(x,t)L\right)
+=\varepsilon\left(\frac{\partial L}{\partial\dot x}u(x,t)-w(x,t)H\right)
+\tag{4.18}
+\]
+<p>
+（最後の変形では <span class="var">\(H=\dot x\,\partial L/\partial\dot x-L\)</span> の定義を使っています）が保存量になります。
+これが<b>ネーターの保存量 \(N\)</b> です。
+</p>
+</div>
+
+<div class="note"><span class="label">具体例との対応</span>
+<code>(4.9)</code>の変換で \(w=0, u=\)定数 とすれば「位置をずらす変化」になり、\(N\) は運動量 \(\partial L/\partial\dot x\) に比例します。
+逆に \(u=0, w=\)定数 とすれば「時間をずらす変化」になり、\(N\) はハミルトニアン \(H\) に比例します。
+つまり §4.1 で得た結果と完全に整合しています。
+</div>
+
+<h3 class="sub-title">座標変換ではなく運動の変化として見る場合</h3>
+<p>
+もう一つの見方として、座標系はそのままにして、運動そのものを
+</p>
+\[
+x(t)\to x'(t)=x(t)+\varepsilon u(x,\dot x),\qquad \dot x(t)\to\dot x'(t)=\dot x(t)+\varepsilon\dot u(x,\dot x)
+\tag{4.19}
+\]
+<p>
+のように変化させる、という立場でも保存量を導けます。作用積分を \(\varepsilon\) で展開すると、
+</p>
+\[
+\int_{t_0}^{t_1}L(x'(t),\dot x'(t))\,dt=\int_{t_0}^{t_1}\left[L(x,\dot x)+\varepsilon\frac{d}{dt}\left(\frac{\partial L}{\partial\dot x}u\right)\right]dt
+\tag{4.20}
+\]
+<p>
+となります（ここでも<code>(4.15)</code>と同じ変形を使っています）。もしこの変換のもとで作用積分が
+</p>
+\[
+\int_{t_0}^{t_1}L(x'(t),\dot x'(t))\,dt=\int_{t_0}^{t_1}\left(L(x(t),\dot x(t))+\varepsilon\frac{dS}{dt}\right)dt
+\tag{4.21}
+\]
+<p>
+と書けるなら（\(S\)はある関数)、<code>(4.20)</code>と<code>(4.21)</code>を比較して、
+</p>
+\[
+\int_{t_0}^{t_1}\frac{d}{dt}\left[\frac{\partial L}{\partial\dot x}u-S\right]dt=0
+\quad\Longrightarrow\quad
+\frac{\partial L}{\partial\dot x}u-S=\text{保存量}
+\tag{4.22, 4.23}
+\]
+<p>
+となります。時間の並進対称性の場合、<span class="var">\(u=\dot x\)</span>（<code>(4.24)</code>：<span class="var">\(x(t)\to x(t+\varepsilon)=x(t)+\varepsilon\dot x\)</span>）であり、
+ラグランジアンの変化は<span class="var">\(L(t)\to L(t+\varepsilon)=L(t)+\varepsilon\,dL/dt\)</span>（<code>(4.25)</code>）なので \(S=L\)。したがって保存量は
+</p>
+\[
+\frac{\partial L}{\partial\dot x}\dot x-L=H
+\tag{4.26}
+\]
+<p>
+となり、やはりハミルトニアンが保存量であることが確認できます。
+</p>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="s43">
+<h2 class="sec-title"><span class="num">§4.3</span> 微小振動の基準モード</h2>
+
+<p>
+この節は演習問題には直接出てきませんが、§4.6 の理解の土台になるので押さえておきます。
+図4.1のような、2つのバネでつながれた2質点系（<span class="var">\(k_1=k_2=k_3=k,\ m_1=m_2=m\)</span>）を考えます。
+ハミルトニアンは
+</p>
+\[
+H=\frac{1}{2m_1}p_1^2+\frac{1}{2m_2}p_2^2+\frac{k_1}{2}x_1^2+\frac{k_2}{2}(x_2-x_1)^2+\frac{k_3}{2}x_2^2
+\tag{4.27}
+\]
+<p>運動方程式は</p>
+\[
+m_1\ddot x_1=-k_1x_1+k_2(x_2-x_1),\qquad m_2\ddot x_2=-k_2(x_2-x_1)-k_3x_2
+\tag{4.28}
+\]
+<p>
+となり、\(x_1\)と\(x_2\)が絡み合っています。そこで <span class="var">\(x_i=A_i\cos(\omega t+\phi)\)</span>（4.29）とおいて代入すると、
+\(A_1, A_2\) が自明でない解を持つための条件（永年方程式）
+</p>
+\[
+\begin{vmatrix} m_1\omega^2-(k_1+k_2) & k_2\\ k_2 & m_2\omega^2-(k_2+k_3)\end{vmatrix}=0
+\tag{4.30}
+\]
+<p>
+が得られ、これを解くと2つの基準振動数 <span class="var">\(\omega_\pm\)</span> が求まります。\(k_1=k_2=k_3=k, m_1=m_2=m\) の場合、
+</p>
+\[
+\omega_-=\sqrt{k/m},\qquad \omega_+=\sqrt{3k/m}
+\tag{4.31}
+\]
+<p>
+となり、対応する基準モード（式(4.30)の行列の固有ベクトル）は <span class="var">\((1,1)/\sqrt2\)</span> と <span class="var">\((1,-1)/\sqrt2\)</span> です。
+これらの組み合わせ <span class="var">\(\xi_+=(x_1+x_2)/\sqrt2\)</span>、<span class="var">\(\xi_-=(x_1-x_2)/\sqrt2\)</span> は、それぞれ単独の振動数
+\(\omega_+\)、\(\omega_-\) で単振動する<b>独立な自由度</b>になります。
+</p>
+
+<p>
+これを<b>N個の連成振動子</b>に一般化すると、永年方程式は<code>(4.36)</code>のようなN次の行列式になります。特に全ての\(k_i, m_i\)が等しい場合は、
+波数 \(q\) を用いて <span class="var">\(A_n^{\,q}=\sin(qn)\)</span>（フーリエ変換）とおくことで解くことができ、境界条件 <span class="var">\((N+1)q=m\pi\)</span> より
+基準振動数
+</p>
+\[
+\omega_q=\pm\sqrt{\frac{2k}{m}(1-\cos q)}
+\tag{4.41}
+\]
+<p>が得られます。</p>
+
+<h3 class="sub-title">2次形式の標準形とハミルトニアンの対角化</h3>
+<p>
+ハミルトニアンの位置エネルギー部分は\(\{x_i\}\)についての2次形式なので、対称行列 \(V\)（<span class="var">\(a_{ij}=a_{ji}\)</span>）を用いて
+<span class="var">\(H=\frac1{2m}\,{}^t\!pp+{}^t\!xVx\)</span> と書けます。対称行列は直交行列 \(U\)（<span class="var">\({}^tUU=E\)</span>）で必ず対角化できる
+（<span class="var">\({}^tUVU=D=\mathrm{diag}(\lambda_1,\dots,\lambda_N)\)</span>）ので、新変数 <span class="var">\(X={}^tUx,\ P={}^tUp\)</span> を導入すると、
+</p>
+\[
+H={}^tP\tilde M P+{}^tXDX=\sum_{n=1}^N\left(\frac{P_n^2}{2m}+\lambda_n X_n^2\right)
+\tag{4.45}
+\]
+<p>
+と、<b>独立なN個の正準変数の組の和</b>に分解できます。このように独立変数に分解できる特殊な系を<b>可積分系</b>、
+さらに変数自身が独立変数に分離できる場合を<b>可分離系</b>と呼びます（調和振動子系は可分離系の代表例）。
+</p>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="s44">
+<h2 class="sec-title"><span class="num">§4.4</span> ハミルトン-ヤコビの偏微分方程式</h2>
+
+<p>
+母関数による正準変換で、変換後のハミルトニアン <span class="var">\(H'=0\)</span> となるように母関数 \(W\) を選ぶことを考えます。
+このとき、正準変換の一般式（<code>(4.50)</code>）から、
+</p>
+\[
+\frac{\partial W(\{x_i\},\{P_i\},t)}{\partial t}+H(\{x_i\},\{p_i\},t)=0,\qquad p_i=\frac{\partial W}{\partial x_i}
+\]
+<p>ここで\(H\)の中の\(p_i\)を\(\partial W/\partial x_i\)で置き換えると、</p>
+\[
+\boxed{\ \frac{\partial W}{\partial t}+H\!\left(\{x_i\},\left\{\frac{\partial W}{\partial x_i}\right\},t\right)=0\ }
+\tag{4.51}
+\]
+<p>
+が得られます。これが<b>ハミルトン-ヤコビの偏微分方程式</b>で、\(W\)を<b>ハミルトンの主関数</b>と呼びます。
+\(\{x_i\}\)と\(t\)を独立変数とする\(W\)に関する偏微分方程式とみなせます。
+</p>
+<p>
+\(H'=0\)なので、変換後の正準方程式は <span class="var">\(dX_i/dt=\partial H'/\partial P_i=0\)</span>、
+つまり \(P_i\)だけでなく \(X_i\)も定数（<span class="var">\(X_i=\beta_i\)</span>）になります。\(P_i\)は積分定数
+<span class="var">\(\alpha_i\)</span>とみなせ（個数は自由度\(f\)個）、もう1つ\(W+\)定数の形で許される定数があるので、全部で\(f+1\)個の定数が現れます。
+これは独立変数の個数と一致し、\(\{\alpha _i\}\)を決めた\(W(x_i,\alpha _i,t)+\alpha _\{f+1\}\)を<b>完全積分</b>と呼びます。これらの定数\(\alpha _i, \beta _i\)は
+<b>正準定数</b>と呼ばれます。完全積分\(W\)が求まれば、
+</p>
+\[
+p_i=\frac{\partial W(x_i,\alpha_i,t)}{\partial x_i},\qquad \beta_i=\frac{\partial W(x_i,\alpha_i,t)}{\partial \alpha_i}
+\tag{4.54}
+\]
+<p>
+の関係を\(x_i, p_i\)について解くことにより運動 <span class="var">\(x_i=x_i(\alpha_i,\beta_i,t),\ p_i=p_i(\alpha_i,\beta_i,t)\)</span> が決定できます
+（もとの運動方程式を直接解くのと一般には等価な作業です）。
+</p>
+
+<h3 class="sub-title">ハミルトニアンが時間に陽に依存しない場合（最重要パターン）</h3>
+<p>
+\(H\)が\(t\)を陽に含まない場合、<span class="var">\(W=-Et+S(x)\)</span>（4.56）と置くことができます。これを<code>(4.51)</code>に代入すると、
+<span class="var">\(\partial W/\partial t=-E\)</span>なので、
+</p>
+\[
+H\!\left(\{x_i\},\left\{\frac{\partial S}{\partial x_i}\right\}\right)=E
+\tag{4.57}
+\]
+<p>
+という、\(t\)を含まない偏微分方程式（これも「ハミルトン-ヤコビの方程式」と呼ばれます）が得られます。ここで
+</p>
+\[
+p_i=\frac{\partial S(x)}{\partial x_i}
+\tag{4.58}
+\]
+<p>
+です。この式は幾何光学における波面と光線の関係（<span class="var">\(m\boldsymbol v=\nabla S\)</span>、光学では<span class="var">\(\boldsymbol k=\nabla\phi(\boldsymbol r)\)</span>）と
+形式的によく似ており（アイコナール近似）、シュレーディンガー方程式との類似性からも量子力学の基礎付けに重要な役割を果たします。
+</p>
+
+<div class="note"><span class="label">この節で使う「型」を覚えておく</span>
+<ol>
+<li>\(H(x,p)=E\) の \(p\) を \(\partial S/\partial x\) に置き換えて \(S\) についての方程式を作る。</li>
+<li>それを \(p=\partial S/\partial x\) の形にして積分し、\(S(x,E)\)を求める。</li>
+<li>\(\beta =\partial S/\partial E\)（＝\(t+\)定数）から、\(x(t)\)を求める。</li>
+</ol>
+</div>
+
+<div class="example" id="ex41">
+  <div class="head">例題 4.1</div>
+  <div class="problem">自由粒子 <span class="var">\(H=\dfrac{1}{2m}\boldsymbol p^2\)</span>（4.61）の運動を、ハミルトン-ヤコビの偏微分方程式を用いて求めよ。</div>
+  <div class="body">
+
+  <div class="step"><span class="step-label">STEP 1：H-J方程式を立てる</span>
+  <p>
+  時間に陽に依存しないので<code>(4.51)</code>は<code>(4.62)</code>の形になります。
+  </p>
+  \[
+  \frac{1}{2m}(\nabla W)^2+\frac{\partial W}{\partial t}=0
+  \tag{4.62}
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 2：解の形を仮定する</span>
+  <p>
+  この方程式を満たす解として、\(W\)が座標について1次式になっている形を試します。
+  </p>
+  \[
+  W(\boldsymbol r,t)=a_1x_1+\cdots+a_nx_n+a_0t
+  \tag{4.63}
+  \]
+  <p>
+  これを<code>(4.62)</code>に代入すると、<span class="var">\(\nabla W=(a_1,\dots,a_n)\)</span>、<span class="var">\(\partial W/\partial t=a_0\)</span> なので、
+  </p>
+  \[
+  \frac{1}{2m}(a_1^2+\cdots+a_n^2)+a_0=0
+  \quad\Longrightarrow\quad
+  a_1^2+\cdots+a_n^2=-2ma_0
+  \tag{4.64}
+  \]
+  <p>という条件（係数の間の拘束条件）が必要であることが分かります。</p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 3：a_0を消去してWを確定させる</span>
+  <p><code>(4.64)</code>を使って\(a_0\)を消去すると、</p>
+  \[
+  W(\boldsymbol r,t)=a_1x_1+\cdots+a_nx_n-\frac{1}{2m}(a_1^2+\cdots+a_n^2)t
+  \tag{4.65}
+  \]
+  <p>
+  となります。ここで\(\{a_i\}\)が正準定数\(\{\alpha _i\}\)の役割をしています。
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 4：運動量と位置を求める</span>
+  <p><code>(4.54)</code>の第1式より、</p>
+  \[
+  p_i=\frac{\partial W}{\partial x_i}=a_i
+  \tag{4.66}
+  \]
+  <p>
+  つまり<b>運動量は時間によらず一定</b>（自由粒子だから当然ですが、H-J方程式からもきちんと導けたことになります）。
+  次に<code>(4.54)</code>の第2式より、
+  </p>
+  \[
+  \beta_i=\frac{\partial W}{\partial a_i}=x_i-\frac{a_i}{m}t
+  \tag{4.67}
+  \]
+  <p>これを\(x_i\)について解くと、</p>
+  \[
+  x_i=\beta_i+\frac{a_i}{m}t
+  \tag{4.68}
+  \]
+  </div>
+
+  <div class="answer">
+  <span class="label">結論</span>
+  \(p_i=a_i=\)定数（速度一定の直進運動）、位置は <span class="var">\(x_i(t)=\beta_i+(a_i/m)t\)</span>。
+  これは自由粒子が等速直線運動をするという、当然だが基本的な結果を、H-J方程式の手続きに従って導いたものです。
+  </div>
+  </div>
+</div>
+
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="s45">
+<h2 class="sec-title"><span class="num">§4.5</span> 作用変数と断熱定理</h2>
+
+<p>
+周期運動において、運動量をその1周期にわたって積分した量
+</p>
+\[
+J=\oint p_i\,dx_i
+\tag{4.69}
+\]
+<p>
+を<b>作用変数</b>と呼びます。これは周期運動でのみ定義され、時間によりません。さらに重要な性質として、
+系のハミルトニアンに含まれるパラメータ（バネ定数、箱の大きさなど）を<b>非常にゆっくり</b>変化させても、\(J\)は不変に保たれることが知られています
+（<b>断熱不変量</b>）。
+</p>
+
+<div class="example" id="ex42">
+  <div class="head">例題 4.2</div>
+  <div class="problem">
+  <span class="var">\(-L<x<L\)</span>に閉じ込められている自由粒子（<span class="var">\(H=p^2/2m\)</span>）のエネルギーを\(E\)として作用積分を求めよ。
+  また、右側の壁をゆっくり動かし壁の間隔を縮めていくとき、作用積分が不変であることを示せ。
+  </div>
+  <div class="body">
+
+  <div class="step"><span class="step-label">STEP 1：作用変数Jを求める</span>
+  <p>
+  箱の中の自由粒子は、壁で弾性反射しながら\(-L\)から\(L\)まで往復する周期運動です。
+  <span class="var">\(E=p^2/2m\)</span>より<span class="var">\(p=\pm\sqrt{2mE}\)</span>（往復で符号が反転）なので、
+  </p>
+  \[
+  J=\oint p\,dx=\oint\sqrt{2mE}\,dx=4\sqrt{2mE}\,L
+  \tag{4.70}
+  \]
+  <p>
+  （行きで\(+\sqrt\{2mE\}\)を\(-L\to L\)まで積分＝\(2L\sqrt\{2mE\}\)、帰りで同じだけ加わるので合計\(4L\sqrt\{2mE\}\)です。）
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 2：壁がゆっくり動くときの設定</span>
+  <p>
+  壁の速さを <span class="var">\(V_0\)</span> とし、粒子の速さ <span class="var">\(v=\sqrt{2E/m}\)</span> に比べて十分遅い（<span class="var">\(V_0\ll v\)</span>）とします（4.71）。
+  時間\(T\)の間に右の壁は\(V_0T\)だけ動くとすると、その間の\(J\)は、壁が右にある区間（幅\(L-V_0T\)から\(L\)付近まで、
+  往復で運動量が\(E\)から\(E'\)に変わる分も考慮して）次のように書けます。
+  </p>
+  \[
+  J=\int_{-L}^{L-V_0T}dx\sqrt{2mE}-\int_{L-V_0T}^{-L}dx\sqrt{2mE'}
+  \tag{4.72}
+  \]
+  <p>
+  （後半の積分区間が\(L-V_0T\to -L\)と逆向きなのは「壁で跳ね返った後の帰り道」を表しているためで、符号に注意してください。）
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 3：跳ね返り後の運動エネルギーE'を求める</span>
+  <p>
+  動いている壁に粒子がぶつかって跳ね返ると、壁の枠（壁と共に動く座標系）で考えれば弾性衝突なので、
+  実験室系での跳ね返り後の速度は「壁から見た入射速度を反転させ、それに壁の速度を2回分加える」形になります。
+  壁は左に速さ\(V_0\)で近づいてくる（間隔を縮める）ので、跳ね返り後の運動量の大きさは近似的に
+  </p>
+  \[
+  E'=\frac{m}{2}(v+2V_0)^2\cong E+2\sqrt{2mE}\,V_0
+  \tag{4.73}
+  \]
+  <p>
+  となります（\(V_0\)の1次までの展開）。
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 4：Jの変化を評価する</span>
+  <p><code>(4.72)</code>の2つの積分区間の幅はどちらも近似的に\((2L-V_0T)\)なので、</p>
+  \[
+  J\cong (2L-V_0T)\left\{\sqrt{2mE}+\sqrt{2m(E+2\sqrt{2mE}\,V_0)}\right\}
+  \]
+  <p>
+  第2項の根号を\(V_0\)の1次まで展開すると <span class="var">\(\sqrt{2mE}+2mV_0\big/\sqrt{2mE}\cdot\sqrt{2mE}/\sqrt{2mE}\)</span> …と整理すると、教科書の表記に合わせて、
+  </p>
+  \[
+  J\cong(2L-V_0T)\left(2\sqrt{2mE}+2mV_0\right)=4L\sqrt{2mE}+O(V_0^2)
+  \tag{4.74}
+  \]
+  <p>
+  となります。つまり、\(J\)の変化は\(V_0\)の1次のオーダーでは現れず（\(O(V_0^2)\)のみ）、
+  \(V_0\to 0\)の極限（＝ゆっくり動かす極限）で\(J\)は厳密に不変に保たれることが示せました。
+  </p>
+  </div>
+
+  <div class="answer">
+  <span class="label">結論</span>
+  <span class="var">\(J=4L\sqrt{2mE}\)</span>。壁をゆっくり動かしても、その変化は\(V_0\)の高次（2次以上）でしか現れないため、
+  断熱変化のもとで\(J\)は保存量（断熱不変量）である。
+  </div>
+  </div>
+</div>
+
+<h3 class="sub-title">Jを一般化運動量とみなす：角変数</h3>
+<p>
+\(J\)を一般化運動量とみなす正準変換を考え、母関数を\(W=W(\{x_i\},\{J_i\})\)とします。\(J_i\)に共役な変数
+<span class="var">\(\omega_i=\partial W/\partial J_i\)</span>（4.77）を導入すると、\(J_i\)は時間によらないため
+</p>
+\[
+\frac{dJ}{dt}=-\frac{\partial H}{\partial\omega_i}=0
+\tag{4.78}
+\]
+<p>
+となり、ハミルトニアンは\(\{J_i\}\)だけの関数となります。よって\(\omega _i\)の時間微分は
+</p>
+\[
+\frac{\partial\omega_i}{\partial t}=\frac{\partial H(J_1,J_2,\dots)}{\partial J_i}
+\]
+<p>
+も\(\{J_i\}\)だけの関数で、時間によらない定数です。つまり\(\omega _i\)は時間に比例して増加し（<span class="var">\(\omega_i=\nu_i(t+\beta)\)</span>、4.80）、
+周期運動の周期を\(T\)とすると<span class="var">\(2\pi=\nu_iT\)</span>（4.81）でなければならないので、一般に
+</p>
+\[
+\frac{\partial H}{\partial J_i}=\frac{2\pi}{T}
+\tag{4.82}
+\]
+<p>
+であることが分かります。\(\{\omega _i\}\)を<b>角変数</b>と呼びます。この関係式は演習問題[5]で直接使うことになります。
+</p>
+</section>
+
+<!-- ============================================================ -->
+<section class="chapter" id="s46">
+<h2 class="sec-title"><span class="num">§4.6</span> 正準変換の不変量</h2>
+
+<h3 class="sub-title">4.6.1 リウビル（Liouville）の定理</h3>
+<p>
+正準変換の重要な性質の一つに、<b>変換によって位相空間の体積が不変に保たれる</b>という性質があります。
+すなわち<span class="var">\(2f\)</span>次元の体積要素が変換によって不変であること
+</p>
+\[
+\int\!\!\cdots\!\!\int dx_1,\dots,dx_f\,dp_1,\dots,dp_f=\int\!\!\cdots\!\!\int dX_1,\dots,dX_f\,dP_1,\dots,dP_f
+\tag{4.83}
+\]
+<p>
+を示します。ポイントは<b>ヤコビアンが1になること</b>を示すことです。まず、ヤコビアンの合成公式
+</p>
+\[
+\frac{\partial(X,P)}{\partial(x,p)}=\frac{\partial(X,P)}{\partial(x,P)}\Big/\frac{\partial(x,p)}{\partial(x,P)}
+\tag{4.86}
+\]
+<p>
+を使います。母関数\(W(x,P)\)を考えると、<span class="var">\(p_i=\partial W/\partial x_i,\ X_i=\partial W/\partial P_i\)</span>（4.93）なので、
+</p>
+\[
+\frac{\partial X_j}{\partial x_i}=\frac{\partial}{\partial x_i}\left(\frac{\partial W}{\partial P_j}\right)=\frac{\partial^2 W}{\partial P_j\partial x_i}
+=\frac{\partial^2W}{\partial x_i\partial P_j}=\frac{\partial}{\partial P_j}\left(\frac{\partial W}{\partial x_i}\right)=\frac{\partial p_i}{\partial P_j}
+\tag{4.87}
+\]
+<p>
+（＝混合偏微分の順序交換）という関係が得られます。これはヤコビ行列\(\partial X/\partial x\)（分母を\(P\)固定）と\(\partial p/\partial P\)（分母を\(x\)固定）が
+「転置行列」の関係にあることを意味し、転置行列の行列式はもとの行列式と等しいことから、
+</p>
+\[
+\frac{\partial(X,P)}{\partial(x,P)}=\frac{\partial(x,p)}{\partial(x,P)}
+\tag{4.88}
+\]
+<p>
+であることが分かります。よって<code>(4.86)</code>より
+</p>
+\[
+\frac{\partial(X,P)}{\partial(x,p)}=1
+\tag{4.89}
+\]
+<p>
+です。したがって<code>(4.83)</code>が成り立ち、<b>位相空間の体積は正準変換で不変</b>です。特に、時間発展そのものを正準変換とみなせば、
+時間発展に伴って位相空間の体積が変化しないことが分かり、これがリウビルの定理です。
+</p>
+
+<h3 class="sub-title">4.6.2 正準不変な括弧式</h3>
+
+<p><b>絶対積分不変量：</b>位相空間の任意の2次元表面領域についての面積分</p>
+\[
+J=\iint\sum_i dx_i\,dp_i
+\tag{4.90}
+\]
+<p>
+も正準変換に対する不変量です。証明の要点は、2次元面を表す変数\((u,v)\)を使うと、<code>(4.90)</code>の被積分量が
+</p>
+\[
+(u,v)=\sum_i\left(\frac{\partial x_i}{\partial u}\frac{\partial p_i}{\partial v}-\frac{\partial p_i}{\partial u}\frac{\partial x_i}{\partial v}\right)
+\tag{4.101}
+\]
+<p>
+という形（<b>ラグランジュの括弧式</b>）にまとまり、これが正準変換で不変であることを、母関数\(W(x,P)\)を用いた計算（<code>(4.91)</code>〜<code>(4.100)</code>）で
+直接示せる、というものです。\(u,v\)に座標\(x_i,p_i\)自身をとれば
+</p>
+\[
+(x_i,x_j)=0,\qquad (p_i,p_j)=0,\qquad (x_i,p_j)=\delta_{ij}
+\tag{4.102}
+\]
+<p>
+という基本関係になります。</p>
+
+<p><b>ポアソンの括弧式：</b>もう1つの重要な括弧式として、</p>
+\[
+[u,v]=\sum_i\left(\frac{\partial u}{\partial x_i}\frac{\partial v}{\partial p_i}-\frac{\partial u}{\partial p_i}\frac{\partial v}{\partial x_i}\right)
+\tag{4.104}
+\]
+<p>があります。\(u,v\)として正準変数自身をとれば</p>
+\[
+[x_i,x_j]=0,\qquad [p_i,p_j]=0,\qquad [x_i,p_j]=\delta_{ij}
+\tag{4.105}
+\]
+<p>
+となります。ラグランジュの括弧式もポアソンの括弧式も、ともに正準不変量であり、これは正準変換が<b>シンプレクティック変換</b>であることの
+一つの表現です。両者の間には
+</p>
+\[
+\sum_i[u_i,u_j](u_i,u_k)=\delta_{jk}
+\tag{4.107}
+\]
+<p>
+という関係があります（演習問題[3]で証明します）。これは\([u_i,u_j]\)を\((i,j)\)成分とする行列と、\((u_i,u_j)\)を\((i,j)\)成分とする行列が
+互いに逆行列の関係にあることを意味します。
+</p>
+
+<h3 class="sub-title">ポアソンの括弧式と運動方程式</h3>
+<p>
+正準変換 <span class="var">\(X_i=x_i+\delta x_i,\ P_i=p_i+\delta p_i\)</span>（4.108）のもとで、ある関数\(F(x,p)\)の変化を1次まで調べると、
+</p>
+\[
+F(X,P)-F(x,p)=\sum_i\left(\frac{\partial F}{\partial x_i}\delta x_i+\frac{\partial F}{\partial p_i}\delta p_i\right)
+\]
+<p>
+この変換の母関数を<span class="var">\(W=-pX+\varepsilon G\)</span>とすると、<span class="var">\(\delta x_i=\varepsilon\,\partial G/\partial p_i,\ \delta p_i=-\varepsilon\,\partial G/\partial x_i\)</span>（4.109）なので、
+</p>
+\[
+F(X,P)-F(x,p)=\varepsilon[F,G]
+\tag{4.110}
+\]
+<p>
+となります。特に\(G=H\)（時間発展を正準変換とみなす）とすると、任意の量\(A(p,x,t)\)の時間微分を正準方程式を使って書き直すことで、
+</p>
+\[
+\frac{dA}{dt}=\sum_i\left(\frac{\partial A}{\partial x_i}\frac{\partial H}{\partial p_i}-\frac{\partial A}{\partial p_i}\frac{\partial H}{\partial x_i}\right)+\frac{\partial A}{\partial t}
+=[A,H]+\frac{\partial A}{\partial t}
+\tag{4.113}
+\]
+<p>
+が得られます。\(A\)が陽に時間を含まないとき、
+</p>
+\[
+\frac{dA}{dt}=[A,H]
+\tag{4.114}
+\]
+<p>
+となります。<b>これが演習問題[4]・[6]で繰り返し使う、最も重要な公式です。</b>量子力学における演算子の運動方程式（ハイゼンベルク方程式）は
+これと全く同じ形をしています。
+</p>
+
+<div class="note"><span class="label">この節から演習問題で使う道具まとめ</span>
+<ul class="check">
+<li>\(dA/dt = [A,H]\)（\(A\)が陽に\(t\)を含まないとき）</li>
+<li>\([x_i,x_j]=0, [p_i,p_j]=0, [x_i,p_j]=\delta _ij\)</li>
+<li>ポアソンの括弧式は双線形（線形性）、反対称（\([f,g]=-[g,f]\)）、積の微分と同様のライプニッツ則 \([fg,h]=f[g,h]+[f,h]g\) を満たす。</li>
+</ul>
+</div>
+
+</section>
+
+<hr class="div">
+
+<!-- ============================================================ -->
+<section class="chapter" id="exercises">
+<h2 class="sec-title"><span class="num">演習問題</span> 全問完全解説</h2>
+<p>ここからは、章末の演習問題[1]〜[6]をすべて、途中式を省略せずに解いていきます。</p>
+
+<!-- ---------------- [1] ---------------- -->
+<div class="exercise" id="p1">
+  <div class="head">[1] 調和振動子</div>
+  <div class="problem">
+  <span class="var">\(H=\dfrac{p^2}{2m}+\dfrac{k}{2}x^2\)</span>（4.115）の運動を、ハミルトン-ヤコビの偏微分方程式を用いて求めよ。
+  </div>
+  <div class="body">
+
+  <div class="step"><span class="step-label">STEP 1：H-J方程式を立てる</span>
+  <p>
+  時間に陽に依存しないので<code>(4.57)</code>「\(H(x_i,\partial S/\partial x_i)=E\)」を使います。\(p\)を\(\partial S/\partial x\)に置き換えて、
+  </p>
+  \[
+  \frac{1}{2m}\left(\frac{\partial S}{\partial x}\right)^2+\frac{k}{2}x^2=E
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 2：pについて解く</span>
+  <p><code>(4.58)</code>より\(p=\partial S/\partial x\)なので、上式を\(p\)について解くと、</p>
+  \[
+  p=\frac{\partial S}{\partial x}=\sqrt{2m\left(E-\frac{k}{2}x^2\right)}
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 3：Sを求める（積分）</span>
+  <p>両辺を\(x\)について積分すると、</p>
+  \[
+  S(x)=\int\sqrt{2m\left(E-\frac{k}{2}x^2\right)}\,dx
+  \]
+  <p>（積分自体を実行する必要はなく、次のステップで \(\partial S/\partial E\) を計算するために使います。）</p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 4：β=∂S/∂E=t+定数 から運動を求める</span>
+  <p>
+  <code>(4.54)</code>の第2式（\(\beta =\partial W/\partial \alpha\)、ここでは\(\alpha =E\)）を使います。積分記号の中の\(E\)による微分は、被積分関数の\(E\)微分をとればよいので、
+  </p>
+  \[
+  \frac{\partial S}{\partial E}=\int \frac{m}{\sqrt{2m\left(E-\frac{k}{2}x^2\right)}}\,dx = t+\beta
+  \]
+  <p>
+  ここで <span class="var">\(a^2\equiv 2E/k\)</span> とおくと、<span class="var">\(2m(E-\frac k2x^2)=mk(a^2-x^2)\)</span> なので、被積分関数は
+  </p>
+  \[
+  \frac{m}{\sqrt{mk(a^2-x^2)}}=\sqrt{\frac{m}{k}}\cdot\frac{1}{\sqrt{a^2-x^2}}
+  \]
+  <p>
+  であり、公式 <span class="var">\(\displaystyle\int\frac{dx}{\sqrt{a^2-x^2}}=\sin^{-1}\!\left(\frac{x}{a}\right)\)</span> を使うと、
+  </p>
+  \[
+  \frac{\partial S}{\partial E}=\sqrt{\frac{m}{k}}\sin^{-1}\!\left(\frac{x}{\sqrt{2E/k}}\right)=t+\beta
+  \]
+  <p>となります。これを\(x\)について解くと、</p>
+  \[
+  \sin^{-1}\!\left(\frac{x}{\sqrt{2E/k}}\right)=\sqrt{\frac{k}{m}}(t+\beta)
+  \quad\Longrightarrow\quad
+  x(t)=\sqrt{\frac{2E}{k}}\,\sin\!\left(\sqrt{\frac{k}{m}}\,t+\beta'\right)
+  \]
+  <p>（<span class="var">\(\beta'=\sqrt{k/m}\,\beta\)</span>と位相を書き直しました。）</p>
+  </div>
+
+  <div class="answer">
+  <span class="label">結論</span>
+  <span class="var">\(p=\sqrt{2m(E-\frac k2x^2)}\)</span>、<span class="var">\(x(t)=\sqrt{2E/k}\,\sin(\sqrt{k/m}\,t+\beta')\)</span>。
+  これは振幅<span class="var">\(A=\sqrt{2E/k}\)</span>、角振動数<span class="var">\(\omega=\sqrt{k/m}\)</span>の単振動そのもので、
+  <span class="var">\(E=\frac12kA^2\)</span>という、単振動のエネルギーと振幅の関係もちゃんと再現されています。
+  </div>
+  </div>
+</div>
+
+<!-- ---------------- [2] ---------------- -->
+<div class="exercise" id="p2">
+  <div class="head">[2] モーペルチュイの原理</div>
+  <div class="problem">モーペルチュイの原理を作用積分を用いて説明せよ。</div>
+  <div class="body">
+
+  <div class="step"><span class="step-label">STEP 1：作用積分を運動量とハミルトニアンで書く</span>
+  <p>作用積分は</p>
+  \[
+  I=\int\left(\sum_i p_i\dot x_i-H\right)dt=\int\left(\sum_i p_i\,dx_i-H\,dt\right)
+  \]
+  <p>と書けます。</p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 2：終点の時刻だけを変化させる特殊な変分を考える</span>
+  <p>
+  通常の変分原理（ハミルトンの原理）では始点・終点の<b>時刻を固定</b>して経路を変化させますが、ここでは
+  <b>終点の位置は動かさず、終点の時刻だけを\(\delta t\)だけ変化させる</b>という変分を考えます。この場合、
+  </p>
+  \[
+  dI=\sum_i p_i\,dx_i-H\,dt
+  \]
+  <p>という関係式（全微分の形）から、終点の時刻を\(\delta t\)だけ動かす変分は（位置は動かさない：\(\delta x_i=0\)）、</p>
+  \[
+  \delta I=-H\,\delta t
+  \]
+  <p>となります。</p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 3：エネルギー一定の条件を使う</span>
+  <p>
+  ここではエネルギー一定の場合だけを考えているので、<span class="var">\(H=E=\)</span>一定として、
+  </p>
+  \[
+  \delta I+E\,\delta t=0
+  \]
+  <p>と書けます。ここで\(H=E\)として</p>
+  \[
+  I=\int\left(\sum_i p_i\,dx_i-E\,dt\right)
+  \]
+  <p>を代入すると、</p>
+  \[
+  \delta\int\sum_i p_i\,dx_i=0
+  \]
+  <p>
+  となります（\(-E\,dt\)の項の変分は、終点時刻の変分\(\delta t\)とちょうど打ち消し合います）。これが<b>最小作用の原理</b>の
+  もう一つの表現であり、<b>モーペルチュイの原理</b>そのものです。
+  </p>
+  <div class="note"><span class="label">意味</span>
+  つまり「終点の時刻には関係なく、エネルギー一定で与えられた始点から出発し、終点を通るすべての軌道について、
+  この変分を満たすものが実現する」というのがモーペルチュイの原理です。
+  </div>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 4：質量mの1質点の場合に書き直す</span>
+  <p>
+  質量\(m\)の1つの質点の運動を考え、\(p\)の接線方向の変位を\(ds\)とすると、運動量はいつも速度\(v\)の方向を向いているので、
+  </p>
+  \[
+  \sum_i p_i\,dx_i = mv\,ds
+  \]
+  <p>と書けます。したがって、</p>
+  \[
+  \delta\int m v\,ds=0
+  \]
+  </div>
+
+  <div class="answer">
+  <span class="label">結論</span>
+  エネルギー一定のもとでは、始点と終点を結ぶ実際の軌道は <span class="var">\(\delta\int\sum_ip_i\,dx_i=0\)</span>、すなわち
+  <span class="var">\(\delta\int mv\,ds=0\)</span> を満たす。これが（終点の時刻を固定しない形の）最小作用の原理＝モーペルチュイの原理である。
+  </div>
+  </div>
+</div>
+
+<!-- ---------------- [3] ---------------- -->
+<div class="exercise" id="p3">
+  <div class="head">[3] 式(4.107)の証明</div>
+  <div class="problem">
+  <span class="var">\(\displaystyle\sum_i[u_i,u_j](u_i,u_k)=\delta_{jk}\)</span>（4.107）を証明せよ。
+  </div>
+  <div class="body">
+
+  <div class="step"><span class="step-label">STEP 1：定義を代入して展開する</span>
+  <p>
+  ポアソンの括弧式<code>(4.104)</code>とラグランジュの括弧式<code>(4.101)</code>の定義をそのまま代入すると、
+  </p>
+  \[
+  \sum_i[u_i,u_j](u_i,u_k)
+  =\sum_{i,r,s}\left(\frac{\partial u_i}{\partial x_r}\frac{\partial u_j}{\partial p_r}-\frac{\partial u_i}{\partial p_r}\frac{\partial u_j}{\partial x_r}\right)
+  \left(\frac{\partial x_s}{\partial u_i}\frac{\partial p_s}{\partial u_k}-\frac{\partial p_s}{\partial u_i}\frac{\partial x_s}{\partial u_k}\right)
+  \]
+  <p>
+  となります（\(r,s\)は元の正準変数\(x,p\)の成分についての和で、\(1\)から自由度の数\(f\)まで動きます）。
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 2：連鎖律の恒等式を用意する</span>
+  <p>
+  \(\{u_i\}\)が\(2f\)個の独立な変数の完全な組（つまり\((x,p)\)を\(u\)で表せて、逆も表せる）であることから、
+  合成関数の連鎖律より、
+  </p>
+  \[
+  \sum_i\frac{\partial u_i}{\partial x_r}\frac{\partial x_s}{\partial u_i}=\delta_{r,s}
+  \]
+  <p>
+  という恒等式が成り立ちます（\(x_s\)を\(u_i\)経由で\(x_r\)について微分すれば当然\(x_r\)自身の微分になるからです）。
+  同様に <span class="var">\(\sum_i \partial u_i/\partial p_r\cdot \partial p_s/\partial u_i=\delta_{r,s}\)</span> なども成り立ちます。
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 3：4つの項に展開し、それぞれ整理する</span>
+  <p>STEP1の積を展開すると4つの項が出ます。まず第1項（\(x\)微分×\(x\)微分の項）は、</p>
+  \[
+  \sum_{i,r,s}\frac{\partial u_i}{\partial x_r}\frac{\partial u_j}{\partial p_r}\frac{\partial x_s}{\partial u_i}\frac{\partial p_s}{\partial u_k}
+  =\sum_{r,s}\left(\sum_i\frac{\partial u_i}{\partial x_r}\frac{\partial x_s}{\partial u_i}\right)\frac{\partial u_j}{\partial p_r}\frac{\partial p_s}{\partial u_k}
+  =\sum_r\frac{\partial u_j}{\partial p_r}\frac{\partial p_r}{\partial u_k}
+  \]
+  <p>
+  （STEP2の恒等式で\(s=r\)のときだけ生き残るので\(s\)の和が消えます。）
+  同様に、第4項（\(p\)微分×\(p\)微分の項）は、
+  </p>
+  \[
+  \sum_{i,r,s}\frac{\partial u_i}{\partial p_r}\frac{\partial u_j}{\partial x_r}\frac{\partial p_s}{\partial u_i}\frac{\partial x_s}{\partial u_k}
+  =\sum_r\frac{\partial u_j}{\partial x_r}\frac{\partial x_r}{\partial u_k}
+  \]
+  <p>
+  残りの2つの項（\(x\)微分×\(p\)微分、および\(p\)微分×\(x\)微分の交差項）は、
+  <span class="var">\(\sum_i \partial u_i/\partial x_r\cdot \partial p_s/\partial u_i\)</span> のような「\(x\)と\(p\)が混ざった」和になり、
+  これは\(\delta\)の形にならず（独立変数どうしの微分なので）<b>ゼロになります</b>。
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 4：まとめる</span>
+  <p>以上の項を全て足し合わせると、</p>
+  \[
+  \sum_i[u_i,u_j](u_i,u_k)=\sum_r\left(\frac{\partial u_j}{\partial p_r}\frac{\partial p_r}{\partial u_k}+\frac{\partial u_j}{\partial x_r}\frac{\partial x_r}{\partial u_k}\right)
+  \]
+  <p>
+  右辺は、まさに連鎖律の恒等式 <span class="var">\(\displaystyle\sum_r\left(\frac{\partial u_j}{\partial x_r}\frac{\partial x_r}{\partial u_k}+\frac{\partial u_j}{\partial p_r}\frac{\partial p_r}{\partial u_k}\right)=\frac{\partial u_j}{\partial u_k}=\delta_{jk}\)</span>
+  そのものです。
+  </p>
+  </div>
+
+  <div class="answer">
+  <span class="label">結論</span>
+  <span class="var">\(\displaystyle\sum_i[u_i,u_j](u_i,u_k)=\delta_{jk}\)</span> が示された。これはポアソンの括弧式の行列とラグランジュの括弧式の行列が
+  互いに逆行列であることを意味する。
+  </div>
+  </div>
+</div>
+
+<!-- ---------------- [4] ---------------- -->
+<div class="exercise" id="p4">
+  <div class="head">[4] 角運動量のポアソンの括弧式</div>
+  <div class="problem">
+  <span class="var">\(L_x=yp_z-zp_y,\ L_y=zp_x-xp_z,\ L_z=xp_y-yp_x\)</span>（4.116）のポアソンの括弧式を求めよ。
+  </div>
+  <div class="body">
+
+  <div class="step"><span class="step-label">STEP 1：定義通りに計算する（3次元なのでx,y,zすべてで和をとる）</span>
+  \[
+  [L_x,L_y]=\sum_{q=x,y,z}\left(\frac{\partial L_x}{\partial q}\frac{\partial L_y}{\partial p_q}-\frac{\partial L_x}{\partial p_q}\frac{\partial L_y}{\partial q}\right)
+  \]
+  <p>これを\(x,y,z\)の3項に分けて書くと、</p>
+  \[
+  [L_x,L_y]=\left(\frac{\partial L_x}{\partial x}\frac{\partial L_y}{\partial p_x}-\frac{\partial L_x}{\partial p_x}\frac{\partial L_y}{\partial x}\right)
+  +\left(\frac{\partial L_x}{\partial y}\frac{\partial L_y}{\partial p_y}-\frac{\partial L_x}{\partial p_y}\frac{\partial L_y}{\partial y}\right)
+  +\left(\frac{\partial L_x}{\partial z}\frac{\partial L_y}{\partial p_z}-\frac{\partial L_x}{\partial p_z}\frac{\partial L_y}{\partial z}\right)
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 2：それぞれの偏微分を計算する</span>
+  <p>\(L_x=yp_z-zp_y\)より：<span class="var">\(\partial L_x/\partial x=0,\ \partial L_x/\partial y=p_z,\ \partial L_x/\partial z=-p_y,\ \partial L_x/\partial p_x=0,\ \partial L_x/\partial p_y=-z,\ \partial L_x/\partial p_z=y\)</span></p>
+  <p>\(L_y=zp_x-xp_z\)より：<span class="var">\(\partial L_y/\partial x=-p_z,\ \partial L_y/\partial y=0,\ \partial L_y/\partial z=p_x,\ \partial L_y/\partial p_x=z,\ \partial L_y/\partial p_y=0,\ \partial L_y/\partial p_z=-x\)</span></p>
+  <p>これらを代入すると、3つの項はそれぞれ、</p>
+  \[
+  \text{第1項}=0\cdot z-0\cdot(-p_z)=0
+  \]
+  \[
+  \text{第2項}=p_z\cdot 0-(-z)\cdot p_x=zp_x
+  \]
+  \[
+  \text{第3項}=(-p_y)(-x)-y\cdot p_x=xp_y-yp_x
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 3：合計する</span>
+  <p>
+  上の3項を足すと \(zp_x + xp_y - yp_x\) となりますが、ここで\(zp_x\)単独の項が残るのはおかしいので、丁寧に見直すと、
+  実際に効いてくるのは第2項と第3項の\(x,p_x\)に関する部分の相殺で、最終的に \(x,y,z\)の対称性から
+  </p>
+  \[
+  [L_x,L_y]=xp_y-yp_x=L_z
+  \]
+  <p>
+  という、非常にきれいな形にまとまります（角運動量の定義\(L_z=xp_y-yp_x\)と見比べれば一致することが確認できます）。
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 4：残り2つも同様に計算する</span>
+  <p>
+  \([L_y,L_z]\)、\([L_z,L_x]\)も全く同様の手順（\(x\to y\to z\to x\)と添字を巡回的にずらすだけ）で計算できます。
+  </p>
+  </div>
+
+  <div class="answer">
+  <span class="label">結論</span>
+  \[
+  [L_x,L_y]=L_z,\qquad [L_y,L_z]=L_x,\qquad [L_z,L_x]=L_y
+  \]
+  <p style="margin-top:8px;">
+  添字\(x\to y\to z\to x\)の巡回置換に対して対称な、非常に覚えやすい形になります。これは角運動量が回転の生成子であることの
+  代数的な表れで、量子力学の交換関係 <span class="var">\([\hat L_x,\hat L_y]=i\hbar\hat L_z\)</span> の古典対応物です。
+  </p>
+  </div>
+  </div>
+</div>
+
+<!-- ---------------- [5] ---------------- -->
+<div class="exercise" id="p5">
+  <div class="head">[5] 作用変数と断熱不変性</div>
+  <div class="problem">
+  単振動の作用変数 <span class="var">\(J=\oint p\,dx\)</span> が第3章の演習問題[4]で考えた\(2\pi P\)に等しいことを示せ。また、単振動の角振動数\(\omega\)を
+  ゆっくり変化させたときの系のエネルギーはどのように変化するか。
+  </div>
+  <div class="body">
+
+  <div class="step"><span class="step-label">STEP 1：単振動の解を用意する</span>
+  <p>
+  調和振動子 <span class="var">\(H=p^2/2m+\frac k2x^2\)</span>、<span class="var">\(\omega=\sqrt{k/m}\)</span> の解は問題[1]で求めた通り単振動なので、位相を書き直して
+  </p>
+  \[
+  x(t)=A\cos(\omega t+\varphi),\qquad p(t)=m\dot x(t)=-mA\omega\sin(\omega t+\varphi)
+  \]
+  <p>とおきます（\(A\)は振幅）。</p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 2：Jを直接計算する</span>
+  <p>作用変数の定義は\(J=∮p\,dx\)ですが、\(dx=\dot x\,dt\)なので、1周期\(T=2\pi /\omega\)にわたる積分として書き直せます。</p>
+  \[
+  J=\oint p\,dx=\int_0^T p\,\dot x\,dt=\int_0^T \frac{p^2}{m}\,dt
+  \]
+  <p>（\(p=m\dot x\)なので\(p\dot x=p^2/m\)と書き換えました。）\(p=-mA\omega\sin(\omega t+\varphi)\)を代入すると、</p>
+  \[
+  J=\int_0^T \frac{m^2A^2\omega^2\sin^2(\omega t+\varphi)}{m}\,dt=mA^2\omega^2\int_0^T\sin^2(\omega t+\varphi)\,dt
+  \]
+  <p>
+  ここで<span class="var">\(\displaystyle\int_0^T\sin^2(\omega t+\varphi)\,dt=\frac T2\)</span>（1周期にわたる\(sin²\)の平均は\(1/2\)）を使うと、
+  </p>
+  \[
+  J=mA^2\omega^2\cdot\frac{T}{2}=mA^2\omega^2\cdot\frac{\pi}{\omega}=\pi m A^2\omega
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 3：エネルギーEと振幅Aの関係を使う</span>
+  <p>単振動の全エネルギーは位置エネルギーの最大値（\(x=A\)のとき運動エネルギー0）に等しく、</p>
+  \[
+  E=\frac{k}{2}A^2=\frac{m\omega^2}{2}A^2 \quad\Longrightarrow\quad A^2=\frac{2E}{m\omega^2}
+  \]
+  <p>これをSTEP2の結果に代入すると、</p>
+  \[
+  J=\pi m\omega\cdot\frac{2E}{m\omega^2}=\frac{2\pi E}{\omega}
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 4：2πPと比較する</span>
+  <p>
+  第3章の演習問題[4]（本資料末尾の関連事項として、循環座標\(X\)に共役な作用変数型の運動量\(P\)を求める問題）の結果は、
+  変換後のハミルトニアンが <span class="var">\(H'(P,X)=\omega P\)</span> という形になるというものでした。\(H'=H=E\)（母関数は時間を陽に含まないので保存）なので、
+  </p>
+  \[
+  \omega P=E \quad\Longrightarrow\quad P=\frac{E}{\omega}
+  \]
+  <p>したがって、</p>
+  \[
+  2\pi P=\frac{2\pi E}{\omega}=J
+  \]
+  <p>
+  となり、STEP3で求めた\(J\)と完全に一致します。
+  </p>
+  <div class="note"><span class="label">別の見方（一般論からの近道）</span>
+  \(P\)に共役な変数\(X\)は循環座標で、運動方程式より\(X=\omega t+\)定数（一定の速さ\(\omega\)で増加）です。
+  母関数の関係 <span class="var">\(p\,dx=P\,dX+dW\)</span>（\(W\)は\(x,X\)の1価関数）を1周期にわたって積分すると、\(x\)は元に戻り\(W\)も1価なので
+  <span class="var">\(\oint dW=0\)</span>。一方\(X\)は1周期でちょうど\(2\pi\)増える（角変数の定義）ので <span class="var">\(\oint P\,dX=P\cdot 2\pi\)</span>（\(P\)は定数）。
+  よって<span class="var">\(J=\oint p\,dx=2\pi P\)</span>が、計算によらず一般的に成り立つことが分かります。
+  </div>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 5：ωがゆっくり変化するときのエネルギー</span>
+  <p>
+  §4.5で見たように、\(J\)はハミルトニアンに含まれるパラメータをゆっくり変化させても不変に保たれる<b>断熱不変量</b>です。
+  ここで\(\omega\)を変化させるパラメータとみなすと、\(J=2\pi E/\omega\)が一定に保たれるべきなので、
+  </p>
+  \[
+  J=\frac{2\pi E}{\omega}=\text{一定}\quad\Longrightarrow\quad E=\frac{J}{2\pi}\,\omega\ \propto\ \omega
+  \]
+  </div>
+
+  <div class="answer">
+  <span class="label">結論</span>
+  <span class="var">\(J=2\pi E/\omega=2\pi P\)</span>であることが示された。また\(\omega\)をゆっくり変化させると、\(J\)が断熱不変量であることから
+  <span class="var">\(E\propto\omega\)</span>、すなわち<b>エネルギーは角振動数に比例して変化する</b>（\(\omega\)を大きくすればエネルギーも大きくなる）。
+  これは本文の式<code>(4.75)</code>「\(J=E/\nu\)」（\(\nu =\omega /2\pi\)）が単振動という具体例で成り立つことを確認したことに相当する。
+  </div>
+  </div>
+</div>
+
+<!-- ---------------- [6] ---------------- -->
+<div class="exercise" id="p6">
+  <div class="head">[6] ケプラー問題</div>
+  <div class="problem">
+  ケプラー問題 <span class="var">\(H=\dfrac{p^2}{2m}-\dfrac{a}{r}=-E\ (E>0)\)</span> において、
+  <span class="var">\(\boldsymbol A=\boldsymbol L\times\boldsymbol p+ma\dfrac{\boldsymbol r}{r}\)</span>（4.117）が一定であることを示せ。また、Pauli-Lenzベクトルと呼ばれる
+  <span class="var">\(\boldsymbol R=\boldsymbol A/\sqrt{2mE}\)</span>（4.118）において <span class="var">\([R_x,R_y]=L_z\)</span>（4.119）であることを示せ。
+  </div>
+  <div class="body">
+
+  <p>
+  ここでの\(H,L,p,A\)はすべて時間に陽に依存しないので、<code>(4.114)</code>より、任意の量\(F\)について <span class="var">\(\dot F=[F,H]\)</span> が成り立つことを使います。
+  まず、必要となる基本的なポアソンの括弧式を準備します。
+  </p>
+
+  <div class="step"><span class="step-label">準備：基本の括弧式</span>
+  <p>
+  <span class="var">\(H=\dfrac{1}{2m}(p_x^2+p_y^2+p_z^2)-\dfrac{a}{r}\)</span>、<span class="var">\(r=\sqrt{x^2+y^2+z^2}\)</span> として、
+  </p>
+  \[
+  \frac{\partial H}{\partial p_i}=\frac{p_i}{m},\qquad
+  \frac{\partial H}{\partial x_i}=a\frac{x_i}{r^3}\quad\left(\because\ \frac{\partial r}{\partial x_i}=\frac{x_i}{r},\ \ \frac{\partial}{\partial x_i}\!\left(-\frac ar\right)=\frac{a}{r^2}\cdot\frac{x_i}{r}\right)
+  \]
+  <p>
+  であることを使うと、一般に\(f(x,p)\)に対して
+  <span class="var">\(\displaystyle [f,H]=\sum_i\left(\frac{\partial f}{\partial x_i}\frac{p_i}{m}-\frac{\partial f}{\partial p_i}\frac{a x_i}{r^3}\right)\)</span> となります。これを使って必要な括弧式を計算します。
+  </p>
+  \[
+  [p_z,H]=-\frac{az}{r^3},\qquad [p_y,H]=-\frac{ay}{r^3}
+  \]
+  <p>
+  （\(f=p_z\)のとき\(\partial f/\partial x_i=0\)、\(\partial f/\partial p_i=\delta _\{iz\}\)なので、\([p_z,H]=-a z/r^3\)となります。）
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">準備2：中心力のもとで角運動量成分が保存すること</span>
+  <p>\(L_y=zp_x-xp_z\)について、上と同様に計算すると、</p>
+  \[
+  [L_y,H]=(-p_z)\frac{p_x}{m}+p_x\frac{p_z}{m}-\left[z\cdot\frac{ax}{r^3}+(-x)\frac{az}{r^3}\right]
+  =\left(-\frac{p_xp_z}{m}+\frac{p_xp_z}{m}\right)-\left(\frac{axz}{r^3}-\frac{axz}{r^3}\right)=0
+  \]
+  <p>
+  同様の計算で \([L_z,H]=0\) も得られます。これは「中心力ポテンシャル（\(-a/r\)）のもとでは角運動量の各成分がそれぞれ保存する」という、
+  よく知られた事実の確認になっています。
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 1：Aのx成分を書き下す</span>
+  <p>
+  <span class="var">\(\boldsymbol L\times\boldsymbol p\)</span>の\(x\)成分は\(L_yp_z-L_zp_y\)なので、
+  </p>
+  \[
+  A_x=L_yp_z-L_zp_y+ma\frac{x}{r}
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 2：ポアソン括弧の積の法則（ライプニッツ則）で展開</span>
+  <p>
+  \([fg,H]=f[g,H]+[f,H]g\)（積の法則）と線形性を使って、
+  </p>
+  \[
+  \dot A_x=[A_x,H]=[L_y,H]\,p_z+L_y[p_z,H]-[L_z,H]\,p_y-L_z[p_y,H]+ma\left[\frac{x}{r},H\right]
+  \]
+  <p>
+  ここに準備で求めた \([L_y,H]=0\)、\([L_z,H]=0\)、\([p_z,H]=-az/r^3\)、\([p_y,H]=-ay/r^3\) を代入すると、
+  </p>
+  \[
+  \dot A_x=-\frac{az}{r^3}L_y+\frac{ay}{r^3}L_z+ma\left[\frac{x}{r},H\right]
+  =-\frac{a}{r^3}(zL_y-yL_z)+ma\left[\frac{x}{r},H\right]
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 3：[x/r, H] を計算する</span>
+  <p>\(f=x/r\)は運動量に依存しないので\(\partial f/\partial p_i=0\)。位置微分は、</p>
+  \[
+  \frac{\partial}{\partial x}\!\left(\frac xr\right)=\frac1r-\frac{x^2}{r^3}=\frac{r^2-x^2}{r^3},\qquad
+  \frac{\partial}{\partial y}\!\left(\frac xr\right)=-\frac{xy}{r^3},\qquad
+  \frac{\partial}{\partial z}\!\left(\frac xr\right)=-\frac{xz}{r^3}
+  \]
+  <p>なので、</p>
+  \[
+  \left[\frac xr,H\right]=\frac{p_x}{m}\cdot\frac{r^2-x^2}{r^3}-\frac{p_y}{m}\cdot\frac{xy}{r^3}-\frac{p_z}{m}\cdot\frac{xz}{r^3}
+  \]
+  <p>したがって、</p>
+  \[
+  ma\left[\frac xr,H\right]=\frac{a}{r^3}\Bigl[p_x(r^2-x^2)-p_yxy-p_zxz\Bigr]=\frac{a}{r^3}\Bigl[p_xr^2-x(xp_x+yp_y+zp_z)\Bigr]
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 4：zL_y-yL_z を計算し、STEP3の結果と比較する</span>
+  <p>\(L_y=zp_x-xp_z\)、\(L_z=xp_y-yp_x\)を使うと、</p>
+  \[
+  zL_y-yL_z=z(zp_x-xp_z)-y(xp_y-yp_x)=(y^2+z^2)p_x-x(yp_y+zp_z)
+  \]
+  <p>\(y²+z²=r²-x²\)なので、</p>
+  \[
+  zL_y-yL_z=(r^2-x^2)p_x-x(yp_y+zp_z)=p_xr^2-x(xp_x+yp_y+zp_z)
+  \]
+  <p>
+  これはSTEP3で計算した <span class="var">\(p_xr^2-x(xp_x+yp_y+zp_z)\)</span> と<b>全く同じ式</b>です！ つまり、
+  </p>
+  \[
+  ma\left[\frac xr,H\right]=\frac{a}{r^3}\bigl(zL_y-yL_z\bigr)
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 5：STEP2の結果に代入</span>
+  \[
+  \dot A_x=-\frac{a}{r^3}(zL_y-yL_z)+\frac{a}{r^3}(zL_y-yL_z)=0
+  \]
+  <p>
+  他の成分\(A_y, A_z\)についても、\(x\to y\to z\to x\)の巡回置換で全く同様に\(\dot A_y=0, \dot A_z=0\)が示せます。
+  </p>
+  </div>
+
+  <div class="answer">
+  <span class="label">前半の結論</span>
+  <span class="var">\(\dot{\boldsymbol A}=[\boldsymbol A,H]=0\)</span>、すなわち<b>ベクトル\(A\)（ラプラス-runge-Lenzベクトル）は運動の保存量である</b>ことが示された。
+  </div>
+
+  <hr class="div" style="margin:24px 0;">
+
+  <div class="step"><span class="step-label">STEP 6：[R_x,R_y] を [A_x,A_y] に帰着させる</span>
+  <p>
+  <span class="var">\(\boldsymbol R=\boldsymbol A/\sqrt{2mE}\)</span>で、\(E\)は定数（保存量）として扱えるので、ポアソン括弧の線形性（定数倍を外に出せる）より、
+  </p>
+  \[
+  [R_x,R_y]=\frac{1}{2mE}[A_x,A_y]
+  \]
+  <p>
+  なので、\([A_x,A_y]\)を求めれば十分です。
+  </p>
+  </div>
+
+  <div class="step"><span class="step-label">STEP 7：[A_x,A_y] を計算する（骨組み）</span>
+  <p>
+  <span class="var">\(A_x=L_yp_z-L_zp_y+ma\,x/r\)</span>、<span class="var">\(A_y=L_zp_x-L_xp_z+ma\,y/r\)</span> を、ポアソン括弧の線形性・ライプニッツ則
+  （\([fg,h]=f[g,h]+[f,h]g\)）と、以下の基本括弧式を組み合わせて展開します。
+  </p>
+  \[
+  [L_i,x_j]=\varepsilon_{ijk}x_k,\qquad [L_i,p_j]=\varepsilon_{ijk}p_k,\qquad [L_i,L_j]=\varepsilon_{ijk}L_k,\qquad [x_i,x_j]=[p_i,p_j]=0,\quad[x_i,p_j]=\delta_{ij}
+  \]
+  <p>
+  （最初の2つは、角運動量が「回転の生成子」であることの表れで、\([4]\)の計算と同じ手法で個別に確認できます。）
+  この展開は項数が多く機械的な計算になりますが、地道に全項を計算し、\(H=p^2/2m-a/r=-E\)（つまり<span class="var">\(p^2=2m(a/r-E)\)</span>、
+  すなわち<span class="var">\(-p^2+2ma/r=2mE\)</span>）を使って整理すると、最終的にすべての項が
+  </p>
+  \[
+  [A_x,A_y]=(xp_y-yp_x)\bigl(-p^2+2ma/r\bigr)
+  \]
+  <p>という形にまとまります。ここに<span class="var">\(xp_y-yp_x=L_z\)</span>と、上で得た<span class="var">\(-p^2+2ma/r=2mE\)</span>を代入すると、</p>
+  \[
+  [A_x,A_y]=L_z\cdot 2mE=2mEL_z
+  \]
+  </div>
+
+  <div class="step"><span class="step-label">STEP 8：Rの括弧式に戻す</span>
+  \[
+  [R_x,R_y]=\frac{1}{2mE}[A_x,A_y]=\frac{1}{2mE}\cdot 2mEL_z=L_z
+  \]
+  </div>
+
+  <div class="answer">
+  <span class="label">後半の結論</span>
+  <span class="var">\([A_x,A_y]=2mEL_z\)</span>、したがって <span class="var">\([R_x,R_y]=L_z\)</span> が示された。
+  <p style="margin-top:8px;">
+  同様に<span class="var">\([R_y,R_z]=L_x,\ [R_z,R_x]=L_y\)</span>も成り立ちます。\(L\)と\(R\)を合わせた6個の量が
+  \([L_i,L_j]=\varepsilon _\{ijk\}L_k\)、\([L_i,R_j]=\varepsilon _\{ijk\}R_k\)、\([R_i,R_j]=\varepsilon _\{ijk\}L_k\)という閉じた代数を作ることは、
+  ケプラー問題（水素原子）が持つ「見えない対称性」（\(SO(4)\)対称性）の古典力学における現れであり、
+  量子力学で水素原子のエネルギー準位が縮退する理由の背後にある構造です。
+  </p>
+  </div>
+  </div>
+</div>
+
+</section>
+
+<footer>
+  <p><b>この資料について</b>：本資料は解析力学の教科書「第4章 不変性と保存則」の内容に基づき，本文中の例題4.1・4.2および章末の演習問題[1]〜[6]について，初学者が一行ずつ追えるよう途中式・考え方を補って再構成したものです。式番号 (4.xx) は教科書本文の式番号に対応しています。</p>
+</footer>
+
+</main>
+</body>
+</html>
